@@ -1,0 +1,67 @@
+{
+  "name": "errors-sounds",
+  "displayName": "Errors sounds",
+  "description": "Plays a sound when files have errors",
+  "version": "0.0.1",
+  "publisher": "your-publisher-id",
+  "engines": {
+    "vscode": "^1.109.0"
+  },
+  "main": "./dist/extension.js",
+  "categories": ["Other"],
+  "activationEvents": [
+  "onStartupFinished",
+    "onCommand:errors-sounds.testFaaah",
+    "onCommand:errors-sounds.testMission"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "errors-sounds.testSound",
+        "title": "Errors Sounds: Test Sound"
+      },
+          {
+        "command": "errors-sounds.testMission",
+        "title": "Errors Sounds: Test Mission Complete"
+      }
+    ],
+    "configuration": {
+      "title": "Error Sound",
+      "properties": {
+        "errorSound.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable the error sound effect."
+        },
+        "errorSound.cooldownMs": {
+          "type": "number",
+          "default": 5000,
+          "description": "Minimum cooldown (ms) between consecutive sounds."
+        },
+        "errorSound.languages": {
+          "type": "array",
+          "default": ["php", "python", "c", "cpp"],
+          "items": { "type": "string" },
+          "description": "Language IDs that should trigger the error sound."
+        }
+      }
+    }
+  },
+  "files": ["dist/**", "media/**", "README.md", "LICENSE", "package.json"],
+  "scripts": {
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch -p .",
+    "package": "node esbuild.js --production",
+    "vscode:prepublish": "npm run package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.109.0",
+    "@types/node": "22.x",
+    "typescript": "^5.9.3",
+    "esbuild": "^0.27.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
